@@ -1,0 +1,11 @@
+{
+  "name": "番茄阅读室",
+  "short_name": "番茄",
+  "start_url": "/fanqie/",
+  "display": "standalone",
+  "background_color": "#140f0e",
+  "theme_color": "#140f0e",
+  "icons": [
+    { "src": "/fanqie/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

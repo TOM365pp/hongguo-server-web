@@ -1,0 +1,16 @@
+{
+  "name": "hongguo-web-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "自建红果短剧 Web 播放服务（含自动连播与下一集预热）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}

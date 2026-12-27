@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="短剧放映室">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <title>短剧放映室 · Web</title>
+  <link rel="stylesheet" href="/style.css?v=20261227a">
+</head>
+<body>
+  <div id="token-gate" class="gate hidden">
+    <div class="gate-card">
+      <div class="gate-logo">短</div>
+      <h2>需要访问口令</h2>
+      <p>请输入服务端启动时打印的 token，或直接用带 <code>?token=...</code> 的完整地址打开。</p>
+      <div class="gate-row">
+        <input id="token-input" type="password" placeholder="访问口令" autocomplete="off">
+        <button id="token-submit" class="primary">进入</button>
+      </div>
+      <div id="token-error" class="err"></div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand" id="brand-home">
+      <span class="brand-icon">短</span>
+      <span class="brand-text">短剧放映室 <small>Web</small></span>
+    </div>
+    <div class="search-wrap">
+      <input id="search-input" type="search" placeholder="搜索剧名、演员或题材…" autocomplete="off">
+      <button id="search-btn" class="primary">搜索</button>
+    </div>
+    <nav class="channels" id="channels">
+      <button class="channel active" data-kind="rank" data-board="recommend">推荐榜</button>
+      <button class="channel" data-kind="rank" data-board="hot">热播榜</button>
+      <button class="channel" data-kind="rank" data-board="new">新剧榜</button>
+      <button class="channel" data-kind="latest" data-genre="short_play">今日上新</button>
+      <button class="channel" data-kind="genre" data-genre="comic_series">漫剧</button>
+      <button class="channel" data-kind="genre" data-genre="short_play">真人剧</button>
+      <button class="channel" data-kind="search">搜索结果</button>
+      <button class="channel" data-kind="history" id="history-channel" title="当前浏览器的观看记录">历史记录</button>
+    </nav>
+    <div class="top-actions">
+      <label class="toggle" title="播完自动播放下一集">
+        <input type="checkbox" id="auto-next" checked>
+        <span>自动连播</span>
+      </label>
+      <select id="quality" title="清晰度">
+        <option value="best">最高画质</option>
+        <option value="1080p">1080p</option>
+        <option value="720p">720p</option>
+        <option value="540p">540p</option>
+      </select>
+      <select id="speed" title="播放倍速">
+        <option value="0.5">0.5x</option>
+        <option value="0.75">0.75x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2.0x</option>
+        <option value="3">3.0x</option>
+      </select>
+      <select id="font-size" title="页面字体大小">
+        <option value="0.9">字体 小</option>
+        <option value="1">字体 标准</option>
+        <option value="1.12">字体 大</option>
+        <option value="1.25">字体 特大</option>
+        <option value="1.4">字体 超大</option>
+      </select>
+      <a class="app-link" href="/fanqie/" title="切换到番茄小说（文字 + 短剧）">番茄小说 →</a>
+    </div>
+  </header>
+
+  <main id="browse-view">
+    <div class="section-head">
+      <h1 id="section-title">推荐榜</h1>
+      <span id="section-meta" class="muted"></span>
+      <button id="group-toggle" class="ghost small hidden" type="button">按作者分组：开</button>
+      <button id="clear-history" class="ghost small hidden" type="button">清空历史</button>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div id="load-more-wrap" class="load-more-wrap hidden">
+      <button id="load-more" class="ghost">加载更多</button>
+    </div>
+    <div id="loading" class="loading hidden">
+      <div class="loading-box">
+        <span class="spinner"></span>
+        <span id="loading-text">正在加载…</span>
+      </div>
+    </div>
+    <div id="empty" class="empty hidden">没有找到相关内容</div>
+  </main>
+
+  <main id="player-view" class="hidden">
+    <div class="player-header">
+      <button id="back-btn" class="back">← 返回列表</button>
+      <div class="player-steps">
+        <button id="step-prev" class="back step-btn" type="button" title="上一部剧">‹ 上一部</button>
+        <button id="step-next" class="back step-btn" type="button" title="下一部剧">下一部 ›</button>
+      </div>
+      <div class="player-title">
+        <button id="series-title" class="series-title-btn" type="button" title="点击按剧名搜索同类或其他季">—</button>
+        <span id="series-info" class="muted small"></span>
+      </div>
+      <div class="player-header-actions">
+        <span class="small muted" id="ep-count">共 0 集</span>
+        <button id="continue-btn" class="ghost small hidden">从上次进度继续</button>
+        <button id="fs-mode-btn" class="ghost small" type="button" title="切换全屏方式：自动 / 页面内 / 原生（个别手机浏览器会抢走原生全屏时用）">全屏方式：自动</button>
+      </div>
+    </div>
+    <div id="ios-tip" class="ios-tip hidden">iPhone 浏览器无法隐藏地址栏；想真正铺满屏幕可点 Safari 分享 →「添加到主屏幕」，从主屏幕图标打开就是全屏。</div>
+    <div class="player-layout">
+      <section class="stage">
+        <div class="video-box" id="video-box">
+          <video id="video" playsinline webkit-playsinline x5-playsinline disablepictureinpicture preload="auto" referrerpolicy="no-referrer"></video>
+          <div class="video-float-actions">
+            <select id="speed-fs" class="video-float-btn video-float-speed" title="播放速率" aria-label="播放速率">
+              <option value="0.5">0.5x</option>
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2.0x</option>
+              <option value="3">3.0x</option>
+            </select>
+            <button id="toggle-episodes-btn" class="video-float-btn" title="显示 / 隐藏选集">选集 ▴</button>
+            <button id="fullscreen-btn" class="video-float-btn" title="全屏 (F)">⛶</button>
+          </div>
+          <div class="video-ep-nav" id="video-ep-nav" aria-label="切换集数">
+            <button id="fs-prev-ep" class="video-float-btn video-ep-btn" type="button" title="上一集 (↑)" aria-label="上一集">↑</button>
+            <button id="fs-next-ep" class="video-float-btn video-ep-btn" type="button" title="下一集 (↓)" aria-label="下一集">↓</button>
+          </div>
+          <div id="video-overlay" class="video-overlay hidden">
+            <div class="spinner"></div>
+            <div id="overlay-text">正在解密并加载…</div>
+          </div>
+          <div id="video-error" class="video-error hidden"></div>
+          <div id="episode-tray" class="episode-tray">
+            <div class="tray-head">
+              <span>选集 <span id="tray-ep-count" class="muted"></span></span>
+              <button id="tray-hide-btn" class="tray-hide">隐藏 ✕</button>
+            </div>
+            <div id="episode-grid" class="episode-grid"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="play-pause" class="ctrl-btn" title="空格">▶</button>
+          <span id="time-label" class="muted mono">00:00 / 00:00</span>
+          <div class="progress" id="progress"><div class="progress-bar" id="progress-bar"></div></div>
+          <button id="prev-ep" class="ctrl-btn" title="上一集 (↑)">⏮</button>
+          <button id="next-ep" class="ctrl-btn" title="下一集 (↓)">⏭</button>
+          <span id="prewarm-status" class="prewarm muted">就绪</span>
+          <button id="fullscreen-btn-2" class="ctrl-btn" title="全屏 (F)">⛶</button>
+        </div>
+        <p class="tip small muted">
+          快捷键：空格 播放/暂停 · ← → 快退/快进 5 秒 · ↑ ↓ 切换集数 · F 全屏<br>
+          播放当前集时会自动在后台解密预热下一集，开启「自动连播」即可无缝续播。
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js?v=20261227a"></script>
+</body>
+</html>

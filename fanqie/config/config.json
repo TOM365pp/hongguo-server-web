@@ -1,0 +1,49 @@
+{
+  "_说明": "番茄小说子系统独立配置。drama 协议读取 upstream/runtime；tts 字段供 fanqie/tts 听书使用，与红果完全隔离。",
+  "upstream": {
+    "api_host": "api5-normal-sinfonlinea.fqnovel.com",
+    "base_query": {
+      "aid": "8662",
+      "app_name": "novelread",
+      "version_code": "72232",
+      "version_name": "7.2.2.32",
+      "channel": "audit",
+      "device_platform": "android",
+      "device_type": "audit-windows",
+      "os_version": "12",
+      "update_version_code": "72232"
+    },
+    "session_headers": {
+      "user-agent": "hongguo-web/1.0",
+      "x-tt-store-region": "cn-sh",
+      "x-tt-store-region-src": "uid",
+      "passport-sdk-version": "5051452",
+      "sdk-version": "2"
+    }
+  },
+  "runtime": {
+    "data_dir": "",
+    "throttle_ms": 260,
+    "transcode": "auto",
+    "ffmpeg_path": "",
+    "cache": {
+      "max_files": 30,
+      "mem_max": 2048,
+      "mem_max_mb": 64,
+      "img_max_mb": 32,
+      "img_max_kb": 4096
+    },
+    "rate_buckets_max": 2048,
+    "rate_bucket_idle_ms": 600,
+    "sweep_interval_ms": 60
+  },
+  "tts": {
+    "_说明": "听书（edge-tts 神经音色）。python 留空则 Windows 用 python、Linux 用 python3；需 pip install edge-tts 且服务器可访问微软语音服务。",
+    "enabled": true,
+    "python": "",
+    "concurrency": 8,
+    "timeout_ms": 25000,
+    "part_chars": 280,
+    "max_files": 60
+  }
+}
